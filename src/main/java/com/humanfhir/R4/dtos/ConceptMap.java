@@ -1,0 +1,116 @@
+package com.humanfhir.R5.dtos;
+
+import com.humanfhir.enums.ResourceTypeEnum;
+
+
+public record ConceptMap (
+// {doco
+//   "resourceType" : "ConceptMap",
+//   // from Resource: id, meta, implicitRules, and language
+//   // from DomainResource: text, contained, extension, and modifierExtension
+//   "url" : "<uri>", // Canonical identifier for this concept map, represented as a URI (globally unique)
+//   "identifier" : [{ Identifier }], // Additional identifier for the concept map
+//   "version" : "<string>", // Business version of the concept map
+//   // versionAlgorithm[x]: How to compare versions. One of these 2:
+//   "versionAlgorithmString" : "<string>",
+//   "versionAlgorithmCoding" : { Coding },
+//   "name" : "<string>", // I Name for this concept map (computer friendly)
+//   "title" : "<string>", // Name for this concept map (human friendly)
+//   "status" : "<code>", // I R!  draft | active | retired | unknown
+//   "experimental" : <boolean>, // For testing purposes, not real usage
+//   "date" : "<dateTime>", // Date last changed
+//   "publisher" : "<string>", // Name of the publisher/steward (organization or individual)
+//   "contact" : [{ ContactDetail }], // Contact details for the publisher
+//   "description" : "<markdown>", // Natural language description of the concept map
+//   "useContext" : [{ UsageContext }], // The context that the content is intended to support
+//   "jurisdiction" : [{ CodeableConcept }], // Intended jurisdiction for concept map (if applicable)
+//   "purpose" : "<markdown>", // Why this concept map is defined
+//   "copyright" : "<markdown>", // Use and/or publishing restrictions
+//   "copyrightLabel" : "<string>", // Copyright holder and year(s)
+//   "approvalDate" : "<date>", // When the ConceptMap was approved by publisher
+//   "lastReviewDate" : "<date>", // When the ConceptMap was last reviewed by the publisher
+//   "effectivePeriod" : { Period }, // When the ConceptMap is expected to be used
+//   "topic" : [{ CodeableConcept }], // E.g. Education, Treatment, Assessment, etc
+//   "author" : [{ ContactDetail }], // Who authored the ConceptMap
+//   "editor" : [{ ContactDetail }], // Who edited the ConceptMap
+//   "reviewer" : [{ ContactDetail }], // Who reviewed the ConceptMap
+//   "endorser" : [{ ContactDetail }], // Who endorsed the ConceptMap
+//   "relatedArtifact" : [{ RelatedArtifact }], // Additional documentation, citations, etc
+//   "property" : [{ // Additional properties of the mapping
+//     "code" : "<code>", // R!  Identifies the property on the mappings, and when referred to in the $translate operation
+//     "uri" : "<uri>", // Formal identifier for the property
+//     "description" : "<string>", // Why the property is defined, and/or what it conveys
+//     "type" : "<code>", // I R!  Coding | string | integer | boolean | dateTime | decimal | code
+//     "system" : "<canonical(CodeSystem)>" // I The CodeSystem from which code values come
+//   }],
+//   "additionalAttribute" : [{ // Definition of an additional attribute to act as a data source or target
+//     "code" : "<code>", // R!  Identifies this additional attribute through this resource
+//     "uri" : "<uri>", // Formal identifier for the data element referred to in this attribte
+//     "description" : "<string>", // Why the additional attribute is defined, and/or what the data element it refers to is
+//     "type" : "<code>" // R!  code | Coding | string | boolean | Quantity
+//   }],
+//   // sourceScope[x]: The source value set that contains the concepts that are being mapped. One of these 2:
+//   "sourceScopeUri" : "<uri>",
+//   "sourceScopeCanonical" : "<canonical(ValueSet)>",
+//   // targetScope[x]: The target value set which provides context for the mappings. One of these 2:
+//   "targetScopeUri" : "<uri>",
+//   "targetScopeCanonical" : "<canonical(ValueSet)>",
+//   "group" : [{ // Same source and target systems
+//     "source" : "<canonical(CodeSystem)>", // Source system where concepts to be mapped are defined
+//     "target" : "<canonical(CodeSystem)>", // Target system that the concepts are to be mapped to
+//     "element" : [{ // R!  Mappings for a concept from the source set
+//       "code" : "<code>", // I Identifies element being mapped
+//       "display" : "<string>", // Display for the code
+//       "valueSet" : "<canonical(ValueSet)>", // I Identifies the set of concepts being mapped
+//       "noMap" : <boolean>, // I No mapping to a target concept for this source concept
+//       "target" : [{ // I Concept in target system for element
+//         "code" : "<code>", // I Code that identifies the target element
+//         "display" : "<string>", // Display for the code
+//         "valueSet" : "<canonical(ValueSet)>", // I Identifies the set of target concepts
+//         "relationship" : "<code>", // I R!  related-to | equivalent | source-is-narrower-than-target | source-is-broader-than-target | not-related-to
+//         "comment" : "<string>", // I Description of status/issues in mapping
+//         "property" : [{ // Property value for the source -> target mapping
+//           "code" : "<code>", // R!  Reference to ConceptMap.property.code
+//           // value[x]: Value of the property for this concept. One of these 7:
+//           "valueCoding" : { Coding },
+//           "valueString" : "<string>",
+//           "valueInteger" : <integer>,
+//           "valueBoolean" : <boolean>,
+//           "valueDateTime" : "<dateTime>",
+//           "valueDecimal" : <decimal>,
+//           "valueCode" : "<code>"
+//         }],
+//         "dependsOn" : [{ // Other properties required for this mapping
+//           "attribute" : "<code>", // R!  A reference to a mapping attribute defined in ConceptMap.additionalAttribute
+//           // value[x]: Value of the referenced data element. One of these 5:
+//           "valueCode" : "<code>",
+//           "valueCoding" : { Coding },
+//           "valueString" : "<string>",
+//           "valueBoolean" : <boolean>,
+//           "valueQuantity" : { Quantity },
+//           "valueSet" : "<canonical(ValueSet)>" // I The mapping depends on a data element with a value from this value set
+//         }],
+//         "product" : [{ Content as for ConceptMap.group.element.target.dependsOn }] // Other data elements that this mapping also produces
+//       }]
+//     }],
+//     "unmapped" : { // What to do when there is no mapping target for the source concept and ConceptMap.group.element.noMap is not true
+//       "mode" : "<code>", // I R!  use-source-code | fixed | other-map
+//       "code" : "<code>", // I Fixed code when mode = fixed
+//       "display" : "<string>", // I Display for the code
+//       "valueSet" : "<canonical(ValueSet)>", // I Fixed code set when mode = fixed
+//       "relationship" : "<code>", // I related-to | equivalent | source-is-narrower-than-target | source-is-broader-than-target | not-related-to
+//       "otherMap" : "<canonical(ConceptMap)>" // I canonical reference to an additional ConceptMap to use for mapping if the source concept is unmapped
+//     }
+//   }]
+// }
+
+) implements Resource {
+
+    @Override
+    public ResourceTypeEnum resourceType() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+
+
+}
