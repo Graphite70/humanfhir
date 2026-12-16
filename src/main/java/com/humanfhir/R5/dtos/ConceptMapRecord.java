@@ -3,24 +3,36 @@ package com.humanfhir.R5.dtos;
 import com.humanfhir.enums.ResourceTypeEnum;
 
 
-public record ConceptMap (
+public record ConceptMapRecord (
 // {doco
 //   "resourceType" : "ConceptMap",
 //   // from Resource: id, meta, implicitRules, and language
 //   // from DomainResource: text, contained, extension, and modifierExtension
 //   "url" : "<uri>", // Canonical identifier for this concept map, represented as a URI (globally unique)
+    UriRecord url,
 //   "identifier" : [{ Identifier }], // Additional identifier for the concept map
+    List<IdentifierRecord> identifier,
 //   "version" : "<string>", // Business version of the concept map
+    StringRecord version,
 //   // versionAlgorithm[x]: How to compare versions. One of these 2:
 //   "versionAlgorithmString" : "<string>",
+    StringRecord versionAlgorithmString,
 //   "versionAlgorithmCoding" : { Coding },
+    CodingRecord versionAlgorithmCoding,
 //   "name" : "<string>", // I Name for this concept map (computer friendly)
+    StringRecord name,
 //   "title" : "<string>", // Name for this concept map (human friendly)
+    StringRecord title,
 //   "status" : "<code>", // I R!  draft | active | retired | unknown
+    CodeRecord status,
 //   "experimental" : <boolean>, // For testing purposes, not real usage
+    Boolean experimental,
 //   "date" : "<dateTime>", // Date last changed
+    DateTimeRecord date,
 //   "publisher" : "<string>", // Name of the publisher/steward (organization or individual)
+    StringRecord publisher,
 //   "contact" : [{ ContactDetail }], // Contact details for the publisher
+    
 //   "description" : "<markdown>", // Natural language description of the concept map
 //   "useContext" : [{ UsageContext }], // The context that the content is intended to support
 //   "jurisdiction" : [{ CodeableConcept }], // Intended jurisdiction for concept map (if applicable)
