@@ -41,7 +41,7 @@ public record PatientRecord(
         ReferenceRecord managingOrganization,
         List<PatientLinkRecord> link 
 
-        ) implements Resource {
+        ) implements ResourceInterface {
 
     public PatientRecord {
 

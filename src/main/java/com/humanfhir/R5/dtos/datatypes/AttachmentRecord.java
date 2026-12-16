@@ -9,7 +9,11 @@ import com.humanfhir.R5.dtos.primitivetypes.PositiveIntRecord;
 import com.humanfhir.R5.dtos.primitivetypes.StringRecord;
 import com.humanfhir.R5.dtos.primitivetypes.UrlRecord;
 
+import lombok.Builder;
+import lombok.With;
 
+@With
+@Builder(toBuilder = true)
 public record AttachmentRecord (
     CodeRecord contentType,
     CodeRecord language,

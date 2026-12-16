@@ -5,21 +5,14 @@ import java.util.List;
 import com.humanfhir.R5.dtos.primitivetypes.CodeRecord;
 
 
+@With
+@Builder(toBuild=true)
 public record AddressRecord (
-//   "use" : "<code>", // home | work | temp | old | billing - purpose of this address
-//   "type" : "<code>", // postal | physical | both
-//   "text" : "<string>", // Text representation of the address
-//   "line" : ["<string>"], // Street name, number, direction & P.O. Box etc.
-//   "city" : "<string>", // Name of city, town etc.
-//   "district" : "<string>", // District name (aka county)
-//   "state" : "<string>", // Sub-unit of country (abbreviations ok)
-//   "postalCode" : "<string>", // Postal code for area
-//   "country" : "<string>", // Country (e.g. may be ISO 3166 2 or 3 letter code)
-//   "period" : { Period } // Time period when address was/is in use
+
     CodeRecord use,
     CodeRecord type,
     StringRecord text,
-    List<StringRecord> line,
+    @Singular("line") List<StringRecord> line,
     StringRecord city,
     StringRecord district,
     StringRecord state,
@@ -27,5 +20,8 @@ public record AddressRecord (
     StringRecord country,
     PeriodRecord period
 ) {
+    public AddressRecord {
+        line = (line == null) ? List.of :List.copyOf(line);
+    }
     
 }

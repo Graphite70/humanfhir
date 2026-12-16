@@ -1,5 +1,19 @@
 package com.humanfhir.R5.dtos;
 
+import java.util.List;
+
+import com.humanfhir.R5.dtos.datatypes.CodeableConceptRecord;
+import com.humanfhir.R5.dtos.datatypes.CodingRecord;
+import com.humanfhir.R5.dtos.datatypes.IdentifierRecord;
+import com.humanfhir.R5.dtos.datatypes.PeriodRecord;
+import com.humanfhir.R5.dtos.metadatatypes.ContactDetailRecord;
+import com.humanfhir.R5.dtos.metadatatypes.UsageContextRecord;
+import com.humanfhir.R5.dtos.primitivetypes.CodeRecord;
+import com.humanfhir.R5.dtos.primitivetypes.DateRecord;
+import com.humanfhir.R5.dtos.primitivetypes.DateTimeRecord;
+import com.humanfhir.R5.dtos.primitivetypes.MarkdownRecord;
+import com.humanfhir.R5.dtos.primitivetypes.StringRecord;
+import com.humanfhir.R5.dtos.primitivetypes.UriRecord;
 import com.humanfhir.enums.ResourceTypeEnum;
 
 
@@ -32,18 +46,29 @@ public record ConceptMapRecord (
 //   "publisher" : "<string>", // Name of the publisher/steward (organization or individual)
     StringRecord publisher,
 //   "contact" : [{ ContactDetail }], // Contact details for the publisher
-    List<ContactDetailRecord> contact
+    List<ContactDetailRecord> contact,
 //   "description" : "<markdown>", // Natural language description of the concept map
+    MarkdownRecord description,
 //   "useContext" : [{ UsageContext }], // The context that the content is intended to support
+    List<UsageContextRecord> useContext,
 //   "jurisdiction" : [{ CodeableConcept }], // Intended jurisdiction for concept map (if applicable)
+    List<CodeableConceptRecord> jurisdiction,
 //   "purpose" : "<markdown>", // Why this concept map is defined
+    MarkdownRecord purpose,
 //   "copyright" : "<markdown>", // Use and/or publishing restrictions
+    MarkdownRecord copyright,
 //   "copyrightLabel" : "<string>", // Copyright holder and year(s)
+    StringRecord copyrightLabel,
 //   "approvalDate" : "<date>", // When the ConceptMap was approved by publisher
+    DateRecord approvalDate,
 //   "lastReviewDate" : "<date>", // When the ConceptMap was last reviewed by the publisher
+    DateRecord lastReviewData,
 //   "effectivePeriod" : { Period }, // When the ConceptMap is expected to be used
+    PeriodRecord effectivePeriod,
 //   "topic" : [{ CodeableConcept }], // E.g. Education, Treatment, Assessment, etc
+    List<CodeableConceptRecord> topic,
 //   "author" : [{ ContactDetail }], // Who authored the ConceptMap
+    List<ContactDetailRecord> author
 //   "editor" : [{ ContactDetail }], // Who edited the ConceptMap
 //   "reviewer" : [{ ContactDetail }], // Who reviewed the ConceptMap
 //   "endorser" : [{ ContactDetail }], // Who endorsed the ConceptMap
@@ -116,7 +141,7 @@ public record ConceptMapRecord (
 //   }]
 // }
 
-) implements Resource {
+) implements ResourceInterface {
 
     @Override
     public ResourceTypeEnum resourceType() {

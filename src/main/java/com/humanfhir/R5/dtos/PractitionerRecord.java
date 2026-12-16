@@ -59,7 +59,7 @@ public record PractitionerRecord (
 
 
         
-) implements Resource {
+) implements ResourceInterface {
 
     @Override
     public ResourceTypeEnum resourceType() {
