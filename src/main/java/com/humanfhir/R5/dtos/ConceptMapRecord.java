@@ -32,7 +32,7 @@ public record ConceptMapRecord (
 //   "publisher" : "<string>", // Name of the publisher/steward (organization or individual)
     StringRecord publisher,
 //   "contact" : [{ ContactDetail }], // Contact details for the publisher
-    
+    List<ContactDetailRecord> contact
 //   "description" : "<markdown>", // Natural language description of the concept map
 //   "useContext" : [{ UsageContext }], // The context that the content is intended to support
 //   "jurisdiction" : [{ CodeableConcept }], // Intended jurisdiction for concept map (if applicable)
