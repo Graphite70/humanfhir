@@ -1,12 +1,15 @@
 package com.humanfhir.R5.dtos.datatypes;
 
 import java.util.List;
+import lombok.Builder;
+import lombok.With;
+import lombok.Singular;
 
 import com.humanfhir.R5.dtos.primitivetypes.CodeRecord;
 
 
 @With
-@Builder(toBuild=true)
+@Builder(toBuilder=true)
 public record AddressRecord (
 
     CodeRecord use,
@@ -21,7 +24,7 @@ public record AddressRecord (
     PeriodRecord period
 ) {
     public AddressRecord {
-        line = (line == null) ? List.of :List.copyOf(line);
+        line = (line == null) ? List.of() :List.copyOf(line);
     }
     
 }

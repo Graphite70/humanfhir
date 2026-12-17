@@ -2,6 +2,9 @@ package com.humanfhir.R5.dtos;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import lombok.Builder;
+import lombok.With;
+import lombok.Singular;
 
 import com.humanfhir.R5.dtos.datatypes.AddressRecord;
 import com.humanfhir.R5.dtos.datatypes.AttachmentRecord;
@@ -25,37 +28,40 @@ public record PatientRecord(
         IdentifierRecord identifier,
         Boolean active,
         HumanNameRecord name,
-        List<ContactPointRecord> telecom,
+        @Singular("telecom") List<ContactPointRecord> telecom,
         CodeRecord gender,
         DateRecord birthDate,
         Boolean deceasedBoolean,
         DateTimeRecord deceasedDateTime,
-        List<AddressRecord> address,
+        @Singular("address") List<AddressRecord> address,
         CodeableConceptRecord maritalStatus,
         Boolean multipleBirthBoolean,
         IntegerRecord multipleBirthInteger,
-        List<AttachmentRecord> photo,
-        List<PatientContactRecord> contact,
-        List<PatientCommunicationRecord> communication,
-        List<ReferenceRecord> generalPractitioner,
+        @Singular("photo") List<AttachmentRecord> photo,
+        @Singular("contact") List<PatientContactRecord> contact,
+        @Singular("communication") List<PatientCommunicationRecord> communication,
+        @Singular("generalPractitioner") List<ReferenceRecord> generalPractitioner,
         ReferenceRecord managingOrganization,
-        List<PatientLinkRecord> link 
+        @Singular("link") List<PatientLinkRecord> link 
 
         ) implements ResourceInterface {
 
     public PatientRecord {
-
+        telecom = (telecom == null) ? List.of() : List.copyOf(telecom);
+        address = (address == null) ? List.of() : List.copyOf(address);
+        photo = (photo == null) ? List.of() : List.copyOf(photo);
         contact = (contact == null) ? List.of() : List.copyOf(contact);
-
+        communication = (communication == null) ? List.of() : List.copyOf(communication);
+        generalPractitioner = (generalPractitioner == null) ? List.of() : List.copyOf(generalPractitioner);
+        link = (link == null) ? List.of() : List.copyOf(link);
     }
 
     @Override
     public ResourceTypeEnum resourceType() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'resourceType'");
+        return ResourceTypeEnum.PATIENT;
     }
 
-    public record PatientContactRecord ( // A contact party (e.g. guardian, partner, friend) for the patient
+    public record PatientContactRecord ( 
 
                 List<CodeableConceptRecord> relationship,
                 HumanNameRecord name,
