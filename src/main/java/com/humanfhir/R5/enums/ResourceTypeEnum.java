@@ -2,6 +2,9 @@ package com.humanfhir.enums;
 
 public enum ResourceTypeEnum {
     PATIENT,
-    PRACTITIONER
+    PRACTITIONER,
+    OBSERVATION,
+    CONCEPT_MAP,
+    ORGANIZATION
     
 }

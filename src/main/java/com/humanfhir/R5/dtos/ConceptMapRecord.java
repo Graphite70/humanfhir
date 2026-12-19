@@ -84,7 +84,7 @@ public record ConceptMapRecord (
 
     public record PractitionerGroupRecord (
         CanonicalRecord source,
-        CanonicalRecord target,
+        CanonicalRecord target
 
 //     "unmapped" : { // What to do when there is no mapping target for the source concept and ConceptMap.group.element.noMap is not true
 //       "mode" : "<code>", // I R!  use-source-code | fixed | other-map
@@ -97,7 +97,7 @@ public record ConceptMapRecord (
 //   }]
 // }
     ) {
-        public PratitionerGroupElementRecord (
+        public record PratitionerGroupElementRecord (
 //     "element" : [{ // R!  Mappings for a concept from the source set
 //       "code" : "<code>", // I Identifies element being mapped
             CodeRecord code,
@@ -106,7 +106,7 @@ public record ConceptMapRecord (
 //       "valueSet" : "<canonical(ValueSet)>", // I Identifies the set of concepts being mapped
             CanonicalRecord valueSet,
 //       "noMap" : <boolean>, // I No mapping to a target concept for this source concept
-            Boolean noMap,
+            Boolean noMap
 //       "target" : [{ // I Concept in target system for element
 //         "code" : "<code>", // I Code that identifies the target element
 //         "display" : "<string>", // Display for the code
@@ -138,20 +138,31 @@ public record ConceptMapRecord (
 //       }]
 //     }],
         ) {
+            public record PractitionerGroupElementTargetRecord (
 
+            ) {
+                public record PractitionerGroupElementTargetPropertyRecord (
+
+                ) {
+
+                }
+
+                public record PractitionerGroupElementTargetDependsOnRecord (
+
+                ) {
+
+                }
+            }
         }
 
-        public PractitionerGroupUnmappedRecord (
-//     "unmapped" : { // What to do when there is no mapping target for the source concept and ConceptMap.group.element.noMap is not true
-//       "mode" : "<code>", // I R!  use-source-code | fixed | other-map
-//       "code" : "<code>", // I Fixed code when mode = fixed
-//       "display" : "<string>", // I Display for the code
-//       "valueSet" : "<canonical(ValueSet)>", // I Fixed code set when mode = fixed
-//       "relationship" : "<code>", // I related-to | equivalent | source-is-narrower-than-target | source-is-broader-than-target | not-related-to
-//       "otherMap" : "<canonical(ConceptMap)>" // I canonical reference to an additional ConceptMap to use for mapping if the source concept is unmapped
-//     }
-//   }]
-// }
+        public record PractitionerGroupUnmappedRecord (
+            CodeRecord mode,
+            CodeRecord code,
+            StringRecord display,
+            CanonicalRecord valueSet,
+            CodeRecord relationship,
+            CanonicalRecord othermap
+
         ) {
             
         }
