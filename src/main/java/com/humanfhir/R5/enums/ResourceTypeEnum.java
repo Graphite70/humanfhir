@@ -5,6 +5,8 @@ public enum ResourceTypeEnum {
     PRACTITIONER,
     OBSERVATION,
     CONCEPT_MAP,
-    ORGANIZATION
+    ORGANIZATION,
+    ENCOUNTER,
+    CONDITION
     
 }

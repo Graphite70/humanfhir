@@ -6,6 +6,8 @@ public sealed interface ResourceInterface permits PatientRecord,
                                                  PractitionerRecord,
                                                 ConceptMapRecord, 
                                                 ObservationRecord,
-                                                OrganizationRecord {
+                                                OrganizationRecord,
+                                                EncounterRecord,
+                                                ConditionRecord {
     ResourceTypeEnum resourceType();
 }
