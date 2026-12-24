@@ -17,8 +17,12 @@ import com.humanfhir.R5.dtos.primitivetypes.DateTimeRecord;
 import com.humanfhir.R5.dtos.primitivetypes.StringRecord;
 import com.humanfhir.enums.ResourceTypeEnum;
 
+import lombok.Builder;
 import lombok.Singular;
+import lombok.With;
 
+@With
+@Builder(toBuilder = true)
 public record ProcedureRecord(
         @Singular("identifier")
         List<IdentifierRecord> identifier,
@@ -71,7 +75,21 @@ public record ProcedureRecord(
         ) implements ResourceInterface {
 
     public ProcedureRecord {
-
+        identifier = (identifier == null) ? List.of() : List.copyOf(identifier);
+        instantiatesCanonical = (instantiatesCanonical == null) ? List.of() : List.copyOf(instantiatesCanonical);
+        basedOn = (basedOn == null) ? List.of() : List.copyOf(basedOn);
+        partOf = (partOf == null) ? List.of() : List.copyOf(partOf);
+        category = (category == null) ? List.of() : List.copyOf(category);
+        performer = (performer == null) ? List.of() : List.copyOf(performer);
+        reason = (reason == null) ? List.of() : List.copyOf(reason);
+        bodySite = (bodySite == null) ? List.of() : List.copyOf(bodySite);
+        report = (report == null) ? List.of() : List.copyOf(report);
+        complication = (complication == null) ? List.of() : List.copyOf(complication);
+        followUp = (followUp == null) ? List.of() : List.copyOf(followUp);
+        note = (note == null) ? List.of() : List.copyOf(note);
+        focalDevice = (focalDevice == null) ? List.of() : List.copyOf(focalDevice);
+        used = (used == null) ? List.of() : List.copyOf(used);
+        supportingInfo = (supportingInfo == null) ? List.of() : List.copyOf(supportingInfo);
     }
 
     @Override
@@ -79,6 +97,8 @@ public record ProcedureRecord(
         return ResourceTypeEnum.PROCEDURE;
     }
 
+    @With
+    @Builder(toBuilder = true)
     public record ProcedurePerformerRecord(
             CodeableConceptRecord function,
             ReferenceRecord actor,
@@ -88,6 +108,8 @@ public record ProcedureRecord(
 
     }
 
+    @With
+    @Builder(toBuilder = true)
     public record ProcedureFocalDeviceRecord(
             CodeableConceptRecord action,
             ReferenceRecord manipulated

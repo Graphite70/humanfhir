@@ -15,87 +15,97 @@ import com.humanfhir.R5.dtos.primitivetypes.CodeRecord;
 import com.humanfhir.R5.dtos.primitivetypes.DateTimeRecord;
 import com.humanfhir.enums.ResourceTypeEnum;
 
+import lombok.Builder;
+import lombok.With;
 
-
-public record EncounterRecord (
-    List<IdentifierRecord> identifier,
-    CodeRecord status,
-    @JsonProperty("class") List<CodeableConceptRecord> classItem,
-    CodeableConceptRecord priority,
-    List<CodeableConceptRecord> type,
-    List<CodeableReferenceRecord> serviceType,
-    ReferenceRecord subject,
-    CodeableConceptRecord subjectStatus,
-    List<ReferenceRecord> episodeOfCare,
-    List<ReferenceRecord> basedOn,
-    List<ReferenceRecord> careTeam,
-    ReferenceRecord partOf,
-    ReferenceRecord serviceProvider,
-    EncounterParticipantRecord participant,
-    List<ReferenceRecord> appointment,
-    List<VirtualServiceDetailRecord> virtualService,
-    PeriodRecord actualPeriod,
-    DateTimeRecord plannedStartDate,
-    DateTimeRecord plannedEndDate,
-    DurationRecord length,
-    List<EncounterReasonRecord> reason,
-    List<EncounterDiagnosisRecord> diagnosis,
-    List<ReferenceRecord> acount,
-    List<CodeableConceptRecord> dietPreference,
-    List<CodeableConceptRecord>  specialArrangment,
-    List<CodeableConceptRecord> specialCourtesy,
-    EncounterAdmissionRecord admission,
-    List<EncounterLocationRecord> location
-) implements ResourceInterface {
+@With
+@Builder(toBuilder = true)
+public record EncounterRecord(
+        List<IdentifierRecord> identifier,
+        CodeRecord status,
+        @JsonProperty("class")
+        List<CodeableConceptRecord> classItem,
+        CodeableConceptRecord priority,
+        List<CodeableConceptRecord> type,
+        List<CodeableReferenceRecord> serviceType,
+        ReferenceRecord subject,
+        CodeableConceptRecord subjectStatus,
+        List<ReferenceRecord> episodeOfCare,
+        List<ReferenceRecord> basedOn,
+        List<ReferenceRecord> careTeam,
+        ReferenceRecord partOf,
+        ReferenceRecord serviceProvider,
+        EncounterParticipantRecord participant,
+        List<ReferenceRecord> appointment,
+        List<VirtualServiceDetailRecord> virtualService,
+        PeriodRecord actualPeriod,
+        DateTimeRecord plannedStartDate,
+        DateTimeRecord plannedEndDate,
+        DurationRecord length,
+        List<EncounterReasonRecord> reason,
+        List<EncounterDiagnosisRecord> diagnosis,
+        List<ReferenceRecord> acount,
+        List<CodeableConceptRecord> dietPreference,
+        List<CodeableConceptRecord> specialArrangment,
+        List<CodeableConceptRecord> specialCourtesy,
+        EncounterAdmissionRecord admission,
+        List<EncounterLocationRecord> location
+        ) implements ResourceInterface {
 
     @Override
     public ResourceTypeEnum resourceType() {
         return ResourceTypeEnum.ENCOUNTER;
     }
 
-    public record EncounterParticipantRecord (
-
-        List<CodeableConceptRecord> type,
-        PeriodRecord period,
-        ReferenceRecord actor
-    ) {
-
-    }
-
-    public record EncounterReasonRecord (
-
-        List<CodeableConceptRecord> use,
-        List<CodeableReferenceRecord> value
-    ) {
+    @With
+    @Builder(toBuilder = true)
+    public record EncounterParticipantRecord(
+            List<CodeableConceptRecord> type,
+            PeriodRecord period,
+            ReferenceRecord actor
+            ) {
 
     }
 
-    public record EncounterDiagnosisRecord (
-
-        List<CodeableReferenceRecord> condition,
-        List<CodeableConceptRecord> use
-    ) {
+    @With
+    @Builder(toBuilder = true)
+    public record EncounterReasonRecord(
+            List<CodeableConceptRecord> use,
+            List<CodeableReferenceRecord> value
+            ) {
 
     }
 
-    public record EncounterAdmissionRecord (
+    @With
+    @Builder(toBuilder = true)
+    public record EncounterDiagnosisRecord(
+            List<CodeableReferenceRecord> condition,
+            List<CodeableConceptRecord> use
+            ) {
 
-        IdentifierRecord perAdmissionIdentifier,
-        ReferenceRecord origin,
-        CodeableConceptRecord admiSource,
-        CodeableConceptRecord reAdmission,
-        ReferenceRecord desitination,
-        CodeableConceptRecord dischargeDisposition
-    ) {
     }
 
-    public record EncounterLocationRecord (
+    @With
+    @Builder(toBuilder = true)
+    public record EncounterAdmissionRecord(
+            IdentifierRecord perAdmissionIdentifier,
+            ReferenceRecord origin,
+            CodeableConceptRecord admiSource,
+            CodeableConceptRecord reAdmission,
+            ReferenceRecord desitination,
+            CodeableConceptRecord dischargeDisposition
+            ) {
 
-        ReferenceRecord location,
-        CodeRecord status,
-        CodeableConceptRecord form,
-        PeriodRecord period
-    ) {
+    }
+
+    @With
+    @Builder(toBuilder = true)
+    public record EncounterLocationRecord(
+            ReferenceRecord location,
+            CodeRecord status,
+            CodeableConceptRecord form,
+            PeriodRecord period
+            ) {
 
     }
 }
