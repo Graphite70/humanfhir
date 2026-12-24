@@ -18,27 +18,36 @@ import com.humanfhir.R5.dtos.primitivetypes.DateRecord;
 import com.humanfhir.R5.dtos.primitivetypes.DateTimeRecord;
 import com.humanfhir.enums.ResourceTypeEnum;
 
-
 @With
 @Builder(toBuilder = true)
-public record PractitionerRecord (
+public record PractitionerRecord(
         IdentifierRecord identifier,
         Boolean active,
         HumanNameRecord name,
-        @Singular("telecom") List<ContactPointRecord> telecom,
+        @Singular("telecom")
+        List<ContactPointRecord> telecom,
         CodeRecord gender,
         DateRecord birthDate,
         Boolean deceasedBoolean,
         DateTimeRecord deceasedDateTime,
-        @Singular("address")List<AddressRecord> address,
-        @Singular("photo")List<AttachmentRecord> photo,
-        @Singular("qualification")List<PractitionerQualificationRecord> qualification,
-        @Singular("communication")List<PractitionerCommunicationRecord> communication
-        
+        @Singular("address")
+        List<AddressRecord> address,
+        @Singular("photo")
+        List<AttachmentRecord> photo,
+        @Singular("qualification")
+        List<PractitionerQualificationRecord> qualification,
+        @Singular("communication")
+        List<PractitionerCommunicationRecord> communication
+        ) implements ResourceInterface {
 
+    public PractitionerRecord {
+        telecom = (telecom == null) ? List.of() : List.copyOf(telecom);
+        address = (address == null) ? List.of() : List.copyOf(address);
+        photo = (photo == null) ? List.of() : List.copyOf(photo);
+        qualification = (qualification == null) ? List.of() : List.copyOf(qualification);
+        communication = (communication == null) ? List.of() : List.copyOf(communication);
 
-        
-) implements ResourceInterface {
+    }
 
     @Override
     public ResourceTypeEnum resourceType() {
@@ -47,14 +56,15 @@ public record PractitionerRecord (
 
     @With
     @Builder(toBuilder = true)
-    public record PractitionerQualificationRecord (
+    public record PractitionerQualificationRecord(
+            @Singular("identifier")
+            List<IdentifierRecord> identifier,
+            CodeableConceptRecord code,
+            PeriodRecord period,
+            ReferenceRecord issuer
+            ) {
 
-        List<IdentifierRecord> identifier,
-        CodeableConceptRecord code,
-        PeriodRecord period,
-        ReferenceRecord issuer
-    ) {
-        public PractitionerQualificationRecord{
+        public PractitionerQualificationRecord {
             identifier = (identifier == null) ? List.of() : List.copyOf(identifier);
         }
 
@@ -62,12 +72,10 @@ public record PractitionerRecord (
 
     @With
     @Builder(toBuilder = true)
-    public record PractitionerCommunicationRecord (
-
-        CodeableConceptRecord language,
-        Boolean preferred
-
-    ) {
+    public record PractitionerCommunicationRecord(
+            CodeableConceptRecord language,
+            Boolean preferred
+            ) {
 
     }
 

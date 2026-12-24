@@ -33,13 +33,18 @@ public record ObservationRecord(
         IdentifierRecord identifier,
         CanonicalRecord instantiatesCanonical,
         ReferenceRecord instantiatesReference,
+        @Singular("basedOn")
         List<ReferenceRecord> basedOn,
+        @Singular("triggeredBy")
         List<ObservationTriggeredByRecord> triggeredBy,
+        @Singular("partOf")
         List<ReferenceRecord> partOf,
         CodeRecord status,
+        @Singular("category")
         List<CodeableConceptRecord> category,
         CodeableConceptRecord code,
         ReferenceRecord subject,
+        @Singular("focus")
         List<ReferenceRecord> focus,
         ReferenceRecord encounter,
         DateTimeRecord effectiveDateTime,
@@ -47,6 +52,7 @@ public record ObservationRecord(
         TimingRecord effectiveTiming,
         InstantRecord effectiveInstant,
         InstantRecord issued,
+        @Singular("performer")
         List<ReferenceRecord> performer,
         QuantityRecord valueQuantity,
         CodeableConceptRecord valueCodeableConcept,
@@ -62,6 +68,7 @@ public record ObservationRecord(
         AttachmentRecord valueAttachment,
         ReferenceRecord valueReference,
         CodeableConceptRecord dataAbsentReason,
+        @Singular("interpretation")
         List<CodeableConceptRecord> interpretation,
         AnnotationRecord note,
         CodeableConceptRecord bodySite,
@@ -69,38 +76,67 @@ public record ObservationRecord(
         CodeableConceptRecord method,
         ReferenceRecord specimen,
         ReferenceRecord device,
+        @Singular("referenceRange")
         List<ObservationReferenceRangeRecord> referenceRange,
+        @Singular("hasMember")
         List<ReferenceRecord> hasMember,
+        @Singular("derivedFrom")
         List<ReferenceRecord> derivedFrom,
+        @Singular("component")
         List<ObservationComponentRecord> component
         ) implements ResourceInterface {
 
-        @Override
-        public ResourceTypeEnum resourceType() {
-            throw new UnsupportedOperationException("Not supported yet.");
-        }
+    public ObservationRecord {
+        basedOn = (basedOn == null) ? List.of() : List.copyOf(basedOn);
+        triggeredBy = (triggeredBy == null) ? List.of() : List.copyOf(triggeredBy);
+        partOf = (partOf == null) ? List.of() : List.copyOf(partOf);
+        category = (category == null) ? List.of() : List.copyOf(category);
+        focus = (focus == null) ? List.of() : List.copyOf(focus);
+        performer = (performer == null) ? List.of() : List.copyOf(performer);
+        interpretation = (interpretation == null) ? List.of() : List.copyOf(interpretation);
+        referenceRange = (referenceRange == null) ? List.of() : List.copyOf(referenceRange);
+        hasMember = (hasMember == null) ? List.of() : List.copyOf(hasMember);
+        derivedFrom = (derivedFrom == null) ? List.of() : List.copyOf(derivedFrom);
+        component = (component == null) ? List.of() : List.copyOf(component);
+    }
 
-        public record ObservationTriggeredByRecord(
+    @Override
+    public ResourceTypeEnum resourceType() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    @With
+    @Builder(toBuilder = true)
+    public record ObservationTriggeredByRecord(
             ReferenceRecord observation,
             CodeRecord type,
             StringRecord reason
             ) {
 
-        }
+    }
 
-        public record ObservationReferenceRangeRecord(
+    @With
+    @Builder(toBuilder = true)
+    public record ObservationReferenceRangeRecord(
             QuantityRecord low,
             QuantityRecord high,
             CodeableConceptRecord normalValue,
             CodeableConceptRecord type,
+            @Singular("appliesTo")
             List<CodeableConceptRecord> appliesTo,
             RangeRecord age,
             MarkdownRecord text
             ) {
 
+        public ObservationReferenceRangeRecord {
+            appliesTo = (appliesTo == null) ? List.of() : List.copyOf(appliesTo);
         }
 
-        public record ObservationComponentRecord(
+    }
+
+    @With
+    @Builder(toBuilder = true)
+    public record ObservationComponentRecord(
             CodeableConceptRecord code,
             QuantityRecord valueQuantity,
             CodeableConceptRecord valueCodeableConcept,
@@ -116,9 +152,17 @@ public record ObservationRecord(
             AttachmentRecord valueAttachment,
             ReferenceRecord valueReference,
             CodeableConceptRecord dataAbsentReason,
+            @Singular("interpretation")
             List<CodeableConceptRecord> interpretation,
+            @Singular("referenceRange")
             List<ObservationReferenceRangeRecord> referenceRange
             ) {
 
+        public ObservationComponentRecord {
+            interpretation = (interpretation == null) ? List.of() : List.copyOf(interpretation);
+            referenceRange = (referenceRange == null) ? List.of() : List.copyOf(referenceRange);
+
         }
+
+    }
 }

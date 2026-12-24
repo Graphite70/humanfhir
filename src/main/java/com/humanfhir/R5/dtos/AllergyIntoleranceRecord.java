@@ -19,30 +19,34 @@ import lombok.Builder;
 import lombok.Singular;
 import lombok.With;
 
-
 @With
 @Builder(toBuilder = true)
-public record AllergyIntoleranceRecord (
-    @Singular("identifier") List<IdentifierRecord> identifier,
-    CodeableConceptRecord clinicalStatus,
-    CodeableConceptRecord verificationStatus,
-    CodeableConceptRecord type,
-    @Singular("category") List<CodeRecord> category,
-    CodeRecord criticality,
-    CodeableConceptRecord code,
-    ReferenceRecord patient,
-    ReferenceRecord encounter,
-    DateTimeRecord onsetDateTime,
-    AgeRecord onsetAge,
-    PeriodRecord onsetPeriod,
-    RangeRecord onsetRange,
-    StringRecord onsetString,
-    DateTimeRecord recordedDate,
-    @Singular("participant") List<AllergyIntoleranceParticipantRecord> participant,
-    DateTimeRecord lastOccurrence,
-    @Singular("note") List<AnnotationRecord> note,
-    @Singular("reaction") List<AllergyIntoleranceReactionRecord> reaction
-) implements ResourceInterface {
+public record AllergyIntoleranceRecord(
+        @Singular("identifier")
+        List<IdentifierRecord> identifier,
+        CodeableConceptRecord clinicalStatus,
+        CodeableConceptRecord verificationStatus,
+        CodeableConceptRecord type,
+        @Singular("category")
+        List<CodeRecord> category,
+        CodeRecord criticality,
+        CodeableConceptRecord code,
+        ReferenceRecord patient,
+        ReferenceRecord encounter,
+        DateTimeRecord onsetDateTime,
+        AgeRecord onsetAge,
+        PeriodRecord onsetPeriod,
+        RangeRecord onsetRange,
+        StringRecord onsetString,
+        DateTimeRecord recordedDate,
+        @Singular("participant")
+        List<AllergyIntoleranceParticipantRecord> participant,
+        DateTimeRecord lastOccurrence,
+        @Singular("note")
+        List<AnnotationRecord> note,
+        @Singular("reaction")
+        List<AllergyIntoleranceReactionRecord> reaction
+        ) implements ResourceInterface {
 
     public AllergyIntoleranceRecord {
         identifier = (identifier == null) ? List.of() : List.copyOf(identifier);
@@ -57,25 +61,33 @@ public record AllergyIntoleranceRecord (
         return ResourceTypeEnum.ALLERGY_INTOLERANCE;
     }
 
-    public record AllergyIntoleranceParticipantRecord (
-
-        CodeableConceptRecord function,
-        ReferenceRecord actor
-    ) {
+    @With
+    @Builder(toBuilder = true)
+    public record AllergyIntoleranceParticipantRecord(
+            CodeableConceptRecord function,
+            ReferenceRecord actor
+            ) {
 
     }
 
-    public record AllergyIntoleranceReactionRecord (
+    @With
+    @Builder(toBuilder = true)
+    public record AllergyIntoleranceReactionRecord(
+            CodeableConceptRecord substance,
+            @Singular("manifestation")
+            List<CodeableReferenceRecord> manifestation,
+            StringRecord description,
+            DateTimeRecord onset,
+            CodeRecord severity,
+            CodeableConceptRecord exposureRoute,
+            @Singular("note")
+            List<AnnotationRecord> note
+            ) {
 
-        CodeableConceptRecord substance,
-        @Singular("") List<CodeableReferenceRecord> manifestation,
-        StringRecord description,
-        DateTimeRecord onset,
-        CodeRecord severity,
-        CodeableConceptRecord exposureRoute,
-        @Singular("") List<AnnotationRecord> note
-    ) {
-
+        public AllergyIntoleranceReactionRecord {
+            manifestation = (manifestation == null) ? List.of() : List.copyOf(manifestation);
+            note = (note == null) ? List.of() : List.copyOf(note);
+        }
     }
 
 }

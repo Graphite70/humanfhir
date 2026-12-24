@@ -15,34 +15,47 @@ import lombok.Builder;
 import lombok.With;
 import lombok.Singular;
 
-
 @With
-@Builder(toBuilder=true)
-public record OrganizationRecord (
-
+@Builder(toBuilder = true)
+public record OrganizationRecord(
         IdentifierRecord identifier,
         Boolean active,
-        @Singular("type") List<CodeableConceptRecord> type,
+        @Singular("type")
+        List<CodeableConceptRecord> type,
         StringRecord name,
-        @Singular("alias") List<StringRecord> alias,
+        @Singular("alias")
+        List<StringRecord> alias,
         MarkdownRecord description,
-        @Singular("contact") List<ExtendedContactDetailRecord> contact,
+        @Singular("contact")
+        List<ExtendedContactDetailRecord> contact,
         ReferenceRecord partOf,
-        @Singular("endpoint") List<ReferenceRecord> endpoint,
-        @Singular("qualification") List<OrganizationQualificationRecord> qualification
-) implements ResourceInterface {
+        @Singular("endpoint")
+        List<ReferenceRecord> endpoint,
+        @Singular("qualification")
+        List<OrganizationQualificationRecord> qualification
+        ) implements ResourceInterface {
+
+    public OrganizationRecord {
+        type = (type == null) ? List.of() : List.copyOf(type);
+        alias = (alias == null) ? List.of() : List.copyOf(alias);
+        contact = (contact == null) ? List.of() : List.copyOf(contact);
+        endpoint = (endpoint == null) ? List.of() : List.copyOf(endpoint);
+        qualification = (qualification == null) ? List.of() : List.copyOf(qualification);
+    }
+
     @Override
     public ResourceTypeEnum resourceType() {
         return ResourceTypeEnum.ORGANIZATION;
     }
 
-    public record OrganizationQualificationRecord (
-
-        IdentifierRecord identifier,
-        CodeableConceptRecord code,
-        PeriodRecord period,
-        ReferenceRecord issuer
-    ) {
+    @With
+    @Builder(toBuilder = true)
+    public record OrganizationQualificationRecord(
+            IdentifierRecord identifier,
+            CodeableConceptRecord code,
+            PeriodRecord period,
+            ReferenceRecord issuer
+            ) {
 
     }
 }
