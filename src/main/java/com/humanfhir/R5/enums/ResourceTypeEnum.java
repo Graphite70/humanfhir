@@ -1,12 +1,19 @@
 package com.humanfhir.enums;
 
 public enum ResourceTypeEnum {
-    PATIENT,
-    PRACTITIONER,
-    OBSERVATION,
-    CONCEPT_MAP,
-    ORGANIZATION,
-    ENCOUNTER,
-    CONDITION
+    PATIENT("patient"),
+    PRACTITIONER("practitioner"),
+    OBSERVATION("observation"),
+    CONCEPT_MAP("concept map"),
+    ORGANIZATION("organization"),
+    ENCOUNTER("encounter"),
+    CONDITION("condition"),
+    ALLERGY_INTOLERANCE("allergy intolerance"),
+    PROCEDURE("procedure");
+
+    private final String resourceString;
     
+    ResourceTypeEnum(String resourceString) {
+        this.resourceString = resourceString;
+    }
 }
