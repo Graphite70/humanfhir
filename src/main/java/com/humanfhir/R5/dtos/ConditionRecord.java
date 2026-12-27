@@ -43,11 +43,11 @@ public record ConditionRecord(
         RangeRecord abatementRange,
         StringRecord abatementString,
         DateTimeRecord recordedDate,
-        @Singular
+        @Singular("participant")
         List<ConditionParticipantRecord> participant,
-        @Singular
+        @Singular("stage")
         List<ConditionStageRecord> stage,
-        @Singular
+        @Singular("evidence")
         List<CodeableReferenceRecord> evidence,
         AnnotationRecord note
         ) implements ResourceInterface {
